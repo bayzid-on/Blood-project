@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloodDrop - Blood Donation Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#home"><span>♥</span> BloodDrop</a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#find">Find Donor</a>
+      <a href="#request">Request Blood</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button class="btn btn-outline" onclick="openModal('loginModal')">Login</button>
+      <button class="btn" onclick="openModal('registerModal')">Register</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">DONATE BLOOD • SAVE LIVES</span>
+        <h1>Give Blood.<br><strong>Save Lives.</strong></h1>
+        <p>Your small act of kindness can make a big difference in someone's life. Find a donor or become a hero today.</p>
+        <div class="hero-actions">
+          <button class="btn btn-lg" onclick="document.querySelector('#registerModal').classList.add('show')">Become a Donor</button>
+          <button class="btn btn-dark btn-lg" onclick="location.href='#request'">Request Blood</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="heart-drop">♥</div>
+        <div class="floating-card"><b>12,450+</b><span>Lives helped</span></div>
+      </div>
+    </section>
+
+    <section class="stats container">
+      <div class="stat"><span class="icon">🩸</span><div><b id="donorCount">1,250+</b><small>Registered Donors</small></div></div>
+      <div class="stat"><span class="icon">🤝</span><div><b>850+</b><small>Successful Connections</small></div></div>
+      <div class="stat"><span class="icon">❤️</span><div><b>12,450+</b><small>Lives Saved</small></div></div>
+    </section>
+
+    <section class="section container" id="find">
+      <div class="section-title">
+        <span class="eyebrow">FIND HELP</span>
+        <h2>Find a Blood Donor</h2>
+        <p>Search our donor directory by blood group and location.</p>
+      </div>
+
+      <div class="search-box">
+        <select id="bloodFilter">
+          <option value="">All Blood Groups</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+        </select>
+        <input id="locationFilter" placeholder="Location e.g. Dhaka">
+        <button class="btn" onclick="filterDonors()">Search Donors</button>
+      </div>
+      <div class="donor-list" id="donorList"></div>
+    </section>
+
+    <section class="section request-section" id="request">
+      <div class="container two-col">
+        <div>
+          <span class="eyebrow">NEED BLOOD?</span>
+          <h2>Request Blood</h2>
+          <p>Submit a request and help your loved one get connected with a suitable donor.</p>
+          <div class="request-points">
+            <span>✓ Search donors by blood group</span>
+            <span>✓ Connect with available donors</span>
+            <span>✓ Submit urgent blood requests</span>
+          </div>
+        </div>
+        <form class="form-card" id="requestForm">
+          <h3>Blood Request Form</h3>
+          <input required id="patientName" placeholder="Patient name">
+          <select required id="requestGroup">
+            <option value="">Blood group needed</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+          <input required id="hospital" placeholder="Hospital name">
+          <input required id="contactNumber" placeholder="Contact number">
+          <textarea id="reason" placeholder="Reason / additional information"></textarea>
+          <button class="btn" type="submit">Submit Blood Request</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="section-title">
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2>Simple. Fast. Life-saving.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span>01</span><h3>Register</h3><p>Create an account as a donor or requester.</p></div>
+        <div class="step"><span>02</span><h3>Find / Request</h3><p>Search for a donor or submit a blood request.</p></div>
+        <div class="step"><span>03</span><h3>Connect</h3><p>Contact a suitable donor and coordinate safely.</p></div>
+        <div class="step"><span>04</span><h3>Save Lives</h3><p>Complete the donation and make a difference.</p></div>
+      </div>
+    </section>
+
+    <section class="section dashboard-section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">DONOR AREA</span>
+          <h2>Donor Dashboard</h2>
+        </div>
+        <div class="dashboard">
+          <aside>
+            <div class="dash-user"><div class="avatar">RA</div><div><b>Mostafizur Rahman Bayzid</b><small>Donor</small></div></div>
+            <a class="active">▣ Dashboard</a><a>♙ My Donations</a><a href="#find">⌕ Find Donor</a><a href="#request">▤ Request Blood</a><a>⚙ Settings</a>
+          </aside>
+          <div class="dash-main">
+            <h3>Welcome, Mostafizur Rahman Bayzid</h3>
+            <p>Thank you for being a lifesaver.</p>
+            <div class="dash-cards">
+              <div><small>Total Donations</small><b>3</b></div>
+              <div><small>Active Status</small><b class="green">Available</b></div>
+              <div><small>Blood Group</small><b>B+</b></div>
+            </div>
+            <h4>Recent Donations</h4>
+            <div class="table-wrap"><table><thead><tr><th>Date</th><th>Blood Group</th><th>Location</th><th>Status</th></tr></thead>
+            <tbody><tr><td>12 May 2025</td><td>B+</td><td>Dhaka</td><td><span class="badge">Completed</span></td></tr>
+            <tr><td>10 Nov 2024</td><td>B+</td><td>Dhaka</td><td><span class="badge">Completed</span></td></tr>
+            <tr><td>15 Jun 2024</td><td>B+</td><td>Dhaka</td><td><span class="badge">Completed</span></td></tr></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="contact">
+      <div class="contact">
+        <div><span class="eyebrow">GET IN TOUCH</span><h2>We're here to help.</h2><p>Have questions or suggestions? Send us a message.</p>
+          <p>📍 Dhaka, Bangladesh</p><p>📞 +880 1712-345678</p><p>✉ support@blooddrop.com</p></div>
+        <form class="form-card" id="contactForm"><h3>Send a Message</h3><input required placeholder="Name"><input required type="email" placeholder="Email"><textarea required placeholder="Message"></textarea><button class="btn">Send Message</button></form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><b>🩸 BloodDrop</b><span>Donate Blood. Save Lives.</span><span><p class="text-center text-white text-sm"> Creator <a
+			href="https://www.instagram.com/mr.bayzid6?evlk=MXV5anFrN2Z6MGhicw==">@mr.bayzid6</a></p> © 2026 BloodDrop</span></div></footer>
+
+  <div class="modal" id="loginModal"><div class="modal-card"><button class="close" onclick="closeModal('loginModal')">×</button><h2>Login</h2><form id="loginForm"><input type="email" required placeholder="Email address"><input type="password" required placeholder="Password"><button class="btn">Login</button></form><p>Don't have an account? <a onclick="switchModal('loginModal','registerModal')">Register</a></p></div></div>
+  <div class="modal" id="registerModal"><div class="modal-card"><button class="close" onclick="closeModal('registerModal')">×</button><h2>Create Account</h2><form id="registerForm"><input required placeholder="Full name"><input required type="email" placeholder="Email address"><input required type="password" placeholder="Password"><input required placeholder="Phone number"><select required><option value="">Blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select><button class="btn">Register</button></form><p>Already have an account? <a onclick="switchModal('registerModal','loginModal')">Login</a></p></div></div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
